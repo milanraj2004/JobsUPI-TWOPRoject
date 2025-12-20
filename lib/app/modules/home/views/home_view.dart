@@ -1,27 +1,28 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../controllers/home_controller.dart';
-final homeController = Get.put(HomeController());
 
 class HomeView extends GetView<HomeController> {
   const HomeView({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final controller = Get.find<HomeController>();
+
     return Scaffold(
-      backgroundColor: Colors.black, // Black background
+      backgroundColor: Colors.black,
       appBar: AppBar(
         backgroundColor: Colors.black,
         title: const Text('Jobs', style: TextStyle(color: Colors.white)),
         centerTitle: true,
       ),
       body: Obx(() {
-        final controller = Get.put(HomeController());
         return ListView.separated(
           padding: const EdgeInsets.all(12),
           itemCount: controller.jobs.length,
           itemBuilder: (context, index) {
             final job = controller.jobs[index];
+
             return Container(
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
@@ -50,7 +51,26 @@ class HomeView extends GetView<HomeController> {
                         style: const TextStyle(
                             color: Colors.greenAccent,
                             fontWeight: FontWeight.w500)),
-                  ]
+                  ],
+                  const SizedBox(height: 10),
+
+                  /// APPLY BUTTON
+                  Obx(() {
+                    return ElevatedButton(
+                      onPressed: () {
+                        job.isApplied.value = !job.isApplied.value;
+                      },
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: job.isApplied.value
+                            ? Colors.grey
+                            : Colors.blue,
+                      ),
+                      child: Text(
+                        job.isApplied.value ? "Applied" : "Apply",
+                        style: const TextStyle(color: Colors.white),
+                      ),
+                    );
+                  })
                 ],
               ),
             );

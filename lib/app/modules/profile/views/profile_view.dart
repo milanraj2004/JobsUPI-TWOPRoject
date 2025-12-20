@@ -1,16 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:intransit/app_constants/color_constants.dart';
-import 'package:intransit/utils/app_widgets/app_size_extension.dart';
 import 'package:intransit/widgets/toolbar.dart';
-import '../../../../widgets/rounded_button.dart';
 import '../../../routes/app_pages.dart';
 import '../controllers/profile_controller.dart';
 
 class ProfileView extends StatelessWidget {
   ProfileView({super.key});
 
-  // Controller inject here
   final ProfileController controller = Get.put(ProfileController());
 
   @override
@@ -20,22 +17,33 @@ class ProfileView extends StatelessWidget {
       appBar: Toolbar(title: "Profile"),
       body: Obx(
             () => Padding(
-          padding: const EdgeInsets.all(16),
+          padding: const EdgeInsets.all(18),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
+              // 🧑 Student Section
+              Text(
+                "Student Profile",
+                style: const TextStyle(
+                  fontSize: 22,
+                  fontWeight: FontWeight.w700,
+                  color: kColorWhite,
+                ),
+              ),
+              const SizedBox(height: 12),
+
               // Student Name
               Text(
                 controller.studentName.value,
                 style: const TextStyle(
-                  fontSize: 22,
+                  fontSize: 23,
                   fontWeight: FontWeight.bold,
                   color: kColorWhite,
                 ),
               ),
               const SizedBox(height: 6),
 
-              // Phone Number
+              // Student Phone
               Text(
                 "📱 ${controller.phoneNumber.value}",
                 style: const TextStyle(
@@ -43,91 +51,80 @@ class ProfileView extends StatelessWidget {
                   color: kColorWhite,
                 ),
               ),
-              const SizedBox(height: 20),
 
+              const SizedBox(height: 20),
               const Divider(color: kGreyZuColorApp),
               const SizedBox(height: 20),
 
-              // NSDC Name Title
+              // 🏢 NSDC Linked to Student
               Text(
-                "NSDC Association",
-                style: TextStyle(
-                  fontSize: 16,
-                  color: Colors.white,
-                  fontWeight: FontWeight.w500,
+                "Linked NSDC Organization",
+                style: const TextStyle(
+                  fontSize: 18,
+                  fontWeight: FontWeight.w600,
+                  color: kColorWhite,
                 ),
               ),
-              const SizedBox(height: 5),
+              const SizedBox(height: 10),
 
-              // NSDC Name (white, bold)
+              // NSDC Name
               Text(
                 controller.nsdcName.value,
                 style: const TextStyle(
-                  fontSize: 19,
+                  fontSize: 20,
                   fontWeight: FontWeight.bold,
                   color: kColorWhite,
                 ),
               ),
-              const SizedBox(height: 4),
+
+              const SizedBox(height: 6),
 
               // Dummy Website Clickable
               InkWell(
                 onTap: () {
                   Get.toNamed(
                     Routes.PROFILE_DETAILS,
-                    arguments: {
-                      "nsdcName": controller.nsdcName.value,
-                    },
+                    arguments: {"nsdcName": controller.nsdcName.value},
                   );
                 },
-                child:  GestureDetector(
-                  onTap: (){
-                    Get.toNamed(
-                      Routes.PROFILE_DETAILS,
-                      arguments: {"nsdcName": controller.nsdcName.value},
-                    );
-
-                  },
-                  child: Text(
-                    "www.nsdccompany.com",
-                    style: TextStyle(
-                      fontSize: 15,
-                      color: Colors.blueAccent,
-                      decoration: TextDecoration.underline,
-                    ),
+                child: Text(
+                  "🌐 www.nsdccompany.com",
+                  style: const TextStyle(
+                    fontSize: 16,
+                    color: Colors.blueAccent,
+                    decoration: TextDecoration.underline,
                   ),
                 ),
               ),
 
-              const SizedBox(height: 350),
+              const Spacer(),
 
-              // Button area if needed later
-              // _ButtonsPadded(controller),
+              // Button Area Kept
+              Center(
+                child: ElevatedButton(
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: Colors.blueGrey,
+                    padding:
+                    const EdgeInsets.symmetric(horizontal: 30, vertical: 14),
+                    shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(8)),
+                  ),
+                  onPressed: () {
+                    Get.toNamed(
+                      Routes.PROFILE_DETAILS,
+                      arguments: {"nsdcName": controller.nsdcName.value},
+                    );
+                  },
+                  child: const Text(
+                    "View Student NSDC Details",
+                    style: TextStyle(fontSize: 16, color: kColorWhite),
+                  ),
+                ),
+              ),
             ],
           ),
         ),
       ),
     );
   }
-}
-
-Widget _ButtonsPadded(ProfileController controller) {
-  return Padding(
-    padding: const EdgeInsets.symmetric(horizontal: 20),
-    child: Column(
-      children: [
-        AppButton(
-          "View Profile Details",
-          fontSize: 18.appText,
-          backgroundColor: kColorSecondary,
-              () {
-            Get.toNamed(
-              Routes.PROFILE_DETAILS,
-              arguments: {"nsdcName": controller.nsdcName.value},
-            );
-          },
-        ),
-      ],
-    ),
-  );
 }

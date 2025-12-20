@@ -13,13 +13,29 @@ class ChatController extends GetxController {
       'isUser': true,
     });
 
-    // Dummy NSDC Response after 1 sec
+    String userMsg = chatInput.text.trim(); // store now
+
+    // Dummy NSDC Responses
     Future.delayed(const Duration(seconds: 1), () {
       messages.add({
-        'text': "We received: ${chatInput.text.trim()}",
+        'text': "We received: $userMsg",
         'isUser': false,
       });
     });
+
+    // Second dummy response
+    Future.delayed(const Duration(seconds: 2), () {
+      messages.add({
+        'isUser': false,
+        'text':
+        "Thank you for messaging!\n"
+            "We received your message.\n"
+            "Our team will get back to you.\n"
+            "Please apply for job role\n"
+            "Noted. Anything else?",
+      });
+    });
+
 
     chatInput.clear();
   }

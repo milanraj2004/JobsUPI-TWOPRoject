@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:intransit/app_constants/color_constants.dart';
 import 'package:intransit/app_constants/image_constants.dart';
 import 'package:intransit/widgets/rounded_button.dart';
 import '../../../routes/app_pages.dart';
@@ -11,7 +12,7 @@ class SplashView extends GetView<SplashController> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white, // Match the background color
+      backgroundColor: Colors.black, // Match the background color
       body: SafeArea(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
@@ -32,7 +33,7 @@ class SplashView extends GetView<SplashController> {
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   fontSize: 26,
-                  color: Colors.black,
+                  color: Colors.white,
                     fontWeight: FontWeight.bold
                 ),
               ),
@@ -42,7 +43,9 @@ class SplashView extends GetView<SplashController> {
             // Get Started Button
            Padding(
              padding: const EdgeInsets.all(16.0),
-             child: AppButton("Get Started", (){
+             child: AppButton("Get Started",
+                     backgroundColor: kColorSecondary,
+                     (){
                Get.toNamed(Routes.LOGIN);
              }),
            )

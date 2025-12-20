@@ -1,7 +1,6 @@
 import 'package:get/get.dart';
 import '../Model/JobModel.dart';
 
-
 class HomeController extends GetxController {
   RxList<JobModel> jobs = <JobModel>[].obs;
 
@@ -36,5 +35,9 @@ class HomeController extends GetxController {
         location: "Pune",
       ),
     ];
+  }
+
+  void applyJob(int index) {
+    jobs[index].isApplied.value = true;
   }
 }
